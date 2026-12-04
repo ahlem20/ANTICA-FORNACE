@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Antica Fornace – Pizzeria Since 1952</title>
+  
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Josefin+Sans:wght@300;400;600&display=swap">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="intro-active">
+  <!-- Splash Intro Logo Animation -->
+  <div id="splash-screen" class="splash-screen" role="dialog" aria-modal="true" aria-label="Antica Fornace Welcome Intro">
+    <div class="splash-content">
+      <svg id="intro-logo" class="play" viewBox="0 0 1000 1000" role="img" aria-label="Antica Fornace Pizzeria del 1952">
+        <defs>
+          <radialGradient id="splash-g" cx=".5" cy=".75" r=".6">
+            <stop offset="0" stop-color="#e0a94a" stop-opacity=".6"/>
+            <stop offset="1" stop-color="#b8893b" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="splash-c">
+            <path d="M359,709V524A141,141 0 0 1 641,524V709Z"/>
+          </clipPath>
+          <path id="splash-arcPath" d="M170,520A330,330 0 0 1 830,520"/>
+        </defs>
+        <circle id="disc" cx="500" cy="500" r="500" fill="#b3261e"/>
+        <circle id="ring" cx="500" cy="500" r="461" fill="none" stroke="#f3eada" stroke-width="13.5" pathLength="1" stroke-dasharray="1" transform="rotate(-90 500 500)"/>
+
+        <path id="arch" d="M268,709V496A232,232 0 0 1 732,496V709Z" fill="#f3eada" stroke="#b8893b" stroke-width="7"/>
+        <path id="joints" pathLength="1" stroke-dasharray="1" fill="none" stroke="#b8893b" stroke-width="6" stroke-linecap="round"
+          d="M344,336H657 M417,287V336 M584,287V336 M336,336V401 M671,336V401 M290,401H710 M280,443H373 M626,443H725 M321,443V497 M693,443V497 M269,497H359 M643,497H735 M305,497V551 M702,497V551 M269,551H359 M643,551H735 M295,551V644 M710,551V644 M269,644H359 M643,644H735 M329,644V709 M677,644V709"/>
+        <rect id="slab" x="236" y="705" width="530" height="36" rx="5" fill="#f3eada" stroke="#b8893b" stroke-width="7"/>
+
+        <path id="open" d="M359,709V524A141,141 0 0 1 641,524V709Z" fill="#000" stroke="#b8893b" stroke-width="4"/>
+        <rect id="glow" x="359" y="382" width="282" height="327" fill="url(#splash-g)" clip-path="url(#splash-c)"/>
+        <g clip-path="url(#splash-c)">
+          <circle class="spark" cx="470" cy="580" r="3.2" fill="#e0a94a" style="--x:-14px;animation-delay:1.8s"/>
+          <circle class="spark" cx="505" cy="575" r="2.6" fill="#f3eada" style="--x:18px;animation-delay:2.1s"/>
+          <circle class="spark" cx="488" cy="590" r="3" fill="#b8893b" style="--x:6px;animation-delay:2.4s"/>
+          <circle class="spark" cx="520" cy="600" r="2.4" fill="#e0a94a" style="--x:-10px;animation-delay:2.7s"/>
+          <circle class="spark" cx="458" cy="600" r="2.2" fill="#f3eada" style="--x:12px;animation-delay:3.0s"/>
+        </g>
+        <path id="flame" fill="#b8893b" d="M486,520C500,552 515,572 528,585C575,632 590,665 565,690C548,702 520,707 486,708C440,683 420,640 437,600C445,570 465,545 486,520Z"/>
+        <path id="flame2" fill="#fff" d="M486,580C495,600 505,612 515,620C545,648 542,672 520,690C510,697 498,704 486,708C462,692 450,665 457,645C462,625 474,603 486,580Z"/>
+
+        <g fill="#f3eada" font-family="'Cormorant Garamond',Georgia,serif">
+          <text font-size="64" letter-spacing="5" text-anchor="middle"><textPath id="splash-tp" href="#splash-arcPath" startOffset="50%"></textPath></text>
+          <text id="piz" x="500" y="800" font-size="46" letter-spacing="16" text-anchor="middle">PIZZERIA</text>
+          <text id="del" x="500" y="868" font-size="54" font-style="italic" text-anchor="middle" fill="#b8893b">del 1952</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <!-- Navigation -->
+  <nav>
+    <a href="#top" class="logo">
+      <span>ANTICA FORNACE</span>
+    </a>
+    <ul>
+      <li><a href="#storia">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="compose.html">Compose</a></li>
+      <li><a href="#forno">The Oven</a></li>
+      <li><a href="#prenota">Reserve</a></li>
+    </ul>
+    <a class="btn" href="#prenota" style="padding:8px 18px">Reserve</a>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="top">
+    <div class="hero-content">
+      <!-- Hero Emblem Logo with Animated Wood Fire -->
+      <svg class="hero-badge" viewBox="0 0 1000 1000" role="img" aria-label="Antica Fornace Emblem with Animated Fire">
+        <defs>
+          <radialGradient id="hero-g" cx=".5" cy=".75" r=".6">
+            <stop offset="0" stop-color="#e0a94a" stop-opacity=".7"/>
+            <stop offset="1" stop-color="#b8893b" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="hero-c">
+            <path d="M359,709V524A141,141 0 0 1 641,524V709Z"/>
+          </clipPath>
+          <path id="hero-arcPath" d="M170,520A330,330 0 0 1 830,520"/>
+        </defs>
+
+        <!-- Base Disc & Gold Ring -->
+        <circle cx="500" cy="500" r="500" fill="#b3261e"/>
+        <circle cx="500" cy="500" r="461" fill="none" stroke="#f3eada" stroke-width="13.5"/>
+
+        <!-- Oven Structure -->
+        <path d="M268,709V496A232,232 0 0 1 732,496V709Z" fill="#f3eada" stroke="#b8893b" stroke-width="7"/>
+        <path fill="none" stroke="#b8893b" stroke-width="6" stroke-linecap="round"
+          d="M344,336H657 M417,287V336 M584,287V336 M336,336V401 M671,336V401 M290,401H710 M280,443H373 M626,443H725 M321,443V497 M693,443V497 M269,497H359 M643,497H735 M305,497V551 M702,497V551 M269,551H359 M643,551H735 M295,551V644 M710,551V644 M269,644H359 M643,644H735 M329,644V709 M677,644V709"/>
+        <rect x="236" y="705" width="530" height="36" rx="5" fill="#f3eada" stroke="#b8893b" stroke-width="7"/>
+
+        <!-- Oven Cavity & Fire Glow -->
+        <path d="M359,709V524A141,141 0 0 1 641,524V709Z" fill="#000" stroke="#b8893b" stroke-width="4"/>
+        <rect class="hero-glow" x="359" y="382" width="282" height="327" fill="url(#hero-g)" clip-path="url(#hero-c)"/>
+
+        <!-- Sparks / Embers rising from the flame -->
+        <g clip-path="url(#hero-c)">
+          <circle class="hero-spark" cx="470" cy="580" r="3.2" fill="#e0a94a" style="--x:-14px;animation-delay:0s;"/>
+          <circle class="hero-spark" cx="505" cy="575" r="2.6" fill="#f3eada" style="--x:18px;animation-delay:0.5s;"/>
+          <circle class="hero-spark" cx="488" cy="590" r="3" fill="#b8893b" style="--x:6px;animation-delay:1.1s;"/>
+          <circle class="hero-spark" cx="520" cy="600" r="2.4" fill="#e0a94a" style="--x:-10px;animation-delay:1.6s;"/>
+          <circle class="hero-spark" cx="458" cy="600" r="2.2" fill="#f3eada" style="--x:12px;animation-delay:2.1s;"/>
+        </g>
+
+        <!-- Animated Wood Fire Flames -->
+        <path class="hero-flame-main" fill="#b8893b" d="M486,520C500,552 515,572 528,585C575,632 590,665 565,690C548,702 520,707 486,708C440,683 420,640 437,600C445,570 465,545 486,520Z"/>
+        <path class="hero-flame-core" fill="#fff" d="M486,580C495,600 505,612 515,620C545,648 542,672 520,690C510,697 498,704 486,708C462,692 450,665 457,645C462,625 474,603 486,580Z"/>
+
+        <!-- Typography -->
+        <g fill="#f3eada" font-family="'Cormorant Garamond',Georgia,serif">
+          <text font-size="64" letter-spacing="5" text-anchor="middle"><textPath href="#hero-arcPath" startOffset="50%">ANTICA FORNACE</textPath></text>
+          <text x="500" y="800" font-size="46" letter-spacing="16" text-anchor="middle">PIZZERIA</text>
+          <text x="500" y="868" font-size="54" font-style="italic" text-anchor="middle" fill="#b8893b">del 1952</text>
+        </g>
+      </svg>
+      <p>Neapolitan pizza, baked in wood fire since 1952</p>
+      <div class="hero-actions">
+        <a class="btn" href="#prenota">Reserve a table</a>
+        <a class="btn" href="compose.html">Compose your pizza</a>
+      </div>
+    </div>
+  </header>
+  
+  <div class="band"></div>
+
+  <!-- Story Section -->
+  <section id="storia">
+    <div class="in">
+      <div class="kick">Our story</div>
+      <h2>Welcome to our home</h2>
+      <div class="star">— ✦ —</div>
+      <p style="max-width:680px;margin:0 auto 32px;text-align:center">
+        In 1952, Vittorio lit a single brick oven on a Naples side street and fed the neighbourhood from it. Three generations later, the oven has never gone cold and the dough has never been rushed.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <div class="num">48h</div>
+          <h3>Patience</h3>
+          <p>Our dough rests for two full days before it meets the fire.</p>
+        </div>
+        <div class="card">
+          <div class="num">90s</div>
+          <h3>Authenticity</h3>
+          <p>San Marzano tomatoes, fior di latte and 00 flour, baked at 450 °C.</p>
+        </div>
+        <div class="card">
+          <div class="num">3</div>
+          <h3>Generations</h3>
+          <p>One family, one recipe, and a table that always has room for one more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" style="background:var(--card)">
+    <div class="in">
+      <div class="kick">The menu</div>
+      <h2>Our Pizzas</h2>
+      <div class="star">— ✦ —</div>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-t="rosse">Red & White Pizzas</button>
+        <button class="tab" role="tab" aria-selected="false" data-t="dolci">Desserts & Drinks</button>
+      </div>
+      <div id="hint">TAP ANY PIZZA TO CUSTOMIZE IT IN THE PIZZA STUDIO &rarr;</div>
+      <div class="menu-cards-wrap" id="menu-cards-wrap"></div>
+    </div>
+  </section>
+
+  <!-- Oven & Tradition Section -->
+  <section id="forno" class="dark">
+    <div class="in">
+      <div class="kick">The oven</div>
+      <h2>From grain to table</h2>
+      <div class="star">— ✦ —</div>
+      <div class="grid">
+        <div class="card" style="background:#2c2723;border-color:#443c33">
+          <div class="num">I</div>
+          <h3 style="color:#F4EBDA">The Dough</h3>
+          <p>Flour, water, salt and a pinch of yeast, folded by hand and rested 48 hours.</p>
+        </div>
+        <div class="card" style="background:#2c2723;border-color:#443c33">
+          <div class="num">II</div>
+          <h3 style="color:#F4EBDA">The Stretching</h3>
+          <p>Stretched by hand, never rolled, so the crust stays airy and soft.</p>
+        </div>
+        <div class="card" style="background:#2c2723;border-color:#443c33">
+          <div class="num">III</div>
+          <h3 style="color:#F4EBDA">The Baking</h3>
+          <p>Ninety seconds in the oak-fired dome, until the edges blister and char.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Section -->
+  <section id="prenota">
+    <div class="in">
+      <div class="kick">Reservations</div>
+      <h2>Reserve your table</h2>
+      <div class="star">— ✦ —</div>
+      <div class="form" id="f">
+        <div>
+          <label for="n">Name</label>
+          <input id="n" placeholder="Your name" required>
+        </div>
+        <div>
+          <label for="p">Phone Number</label>
+          <input id="p" type="tel" placeholder="+39 081 123 4567" required>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="d">Date</label>
+            <input id="d" type="date">
+          </div>
+          <div>
+            <label for="g">Guests</label>
+            <select id="g">
+              <option>1</option>
+              <option selected>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+              <option>6+</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="h">Time</label>
+          <select id="h">
+            <option>12:30</option>
+            <option>13:30</option>
+            <option>19:00</option>
+            <option selected>20:00</option>
+            <option>21:00</option>
+          </select>
+        </div>
+        <button class="btn" id="b" type="button">Confirm reservation</button>
+        <div id="ok">Thank you! We look forward to seeing you.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="grid">
+      <div>
+        <h3>Where</h3>
+        <p>Via Roma 12<br>Naples, Italy</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>Tue–Sun · 12:00–15:00<br>18:30–23:30<br>Closed on Mondays</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>+00 000 000 000<br>ciao@anticafornace.com</p>
+      </div>
+    </div>
+    <div class="copy">
+      ANTICA FORNACE · PIZZERIA · SINCE 1952 · <button id="replay-intro-btn" class="replay-link" type="button">Watch Intro Again</button>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Antica Fornace – Logo Animation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
+<style>
+:root{--bg:#f3eada;--fg:#6b2a1f;--btn:#b3261e;--btnfg:#f3eada;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#160c0b;--fg:#e9d9bd;--btn:#f3eada;--btnfg:#8c1d16}}
+:root[data-theme="dark"]{--bg:#160c0b;--fg:#e9d9bd;--btn:#f3eada;--btnfg:#8c1d16}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:'Cormorant Garamond',Georgia,serif}
+svg{width:min(86vw,62vh,560px);height:auto;cursor:pointer;overflow:visible;filter:drop-shadow(0 18px 30px rgba(0,0,0,.28))}
+button{font:inherit;font-size:19px;letter-spacing:.14em;text-transform:uppercase;background:var(--btn);color:var(--btnfg);border:0;border-radius:999px;padding:10px 28px;cursor:pointer}
+
+/* hidden base states */
+#disc,#arch,#open,#glow,#slab,#flame,#flame2,.l,#piz,#del{opacity:0}
+#ring,#joints{stroke-dashoffset:1}
+.spark{opacity:0}
+
+/* sequence */
+.play #disc{animation:pop .9s cubic-bezier(.2,.9,.3,1.15) both;transform-origin:500px 500px}
+.play #ring{animation:draw 1.5s .5s ease-in-out both;opacity:1}
+.play #arch{animation:rise .9s 1.3s ease-out both;transform-origin:500px 709px}
+.play #joints{animation:draw 1.7s 1.9s ease-in-out both}
+.play #slab{animation:grow .7s 1.7s ease-out both;transform-origin:500px 723px}
+.play #open{animation:rise .8s 3.2s ease-out both;transform-origin:500px 709px}
+.play #glow{animation:fade 1s 3.6s both,pulse 2.2s 4.6s infinite ease-in-out}
+.play #flame{animation:ignite 1s 3.8s cubic-bezier(.2,.9,.3,1.3) both,flick 1.7s 4.8s infinite ease-in-out;transform-origin:486px 708px}
+.play #flame2{animation:ignite 1s 4s cubic-bezier(.2,.9,.3,1.3) both,flick2 1.3s 5s infinite ease-in-out;transform-origin:486px 708px}
+.play .l{animation:fade .6s both}
+.play #piz{animation:up .9s 5.7s ease-out both}
+.play #del{animation:up .9s 6.2s ease-out both}
+.play .spark{animation:ember 2.8s infinite ease-out}
+
+@keyframes pop{from{opacity:0;transform:scale(.15) rotate(-40deg)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:scaleY(.6)}to{opacity:1;transform:none}}
+@keyframes grow{from{opacity:0;transform:scaleX(.1)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes ignite{from{opacity:0;transform:scale(.05)}to{opacity:1;transform:none}}
+@keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.96,1.06) skewX(2.5deg)}50%{transform:scale(1.03,.97) skewX(-2deg)}75%{transform:scale(.98,1.04) skewX(1.5deg)}}
+@keyframes flick2{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(1.05,.95) skewX(-3deg)}60%{transform:scale(.94,1.08) skewX(3deg)}}
+@keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ember{0%{opacity:0;transform:translate(0,0) scale(1)}12%{opacity:1}100%{opacity:0;transform:translate(var(--x),-150px) scale(.3)}}
+
+@media (prefers-reduced-motion:reduce){
+ svg *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}
+ .spark{display:none}
+}
+</style>
+</head>
+<body>
+<svg id="logo" class="play" viewBox="0 0 1000 1000" role="img" aria-label="Antica Fornace Pizzeria del 1952">
+<defs>
+ <radialGradient id="g" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#e0a94a" stop-opacity=".6"/><stop offset="1" stop-color="#b8893b" stop-opacity="0"/></radialGradient>
+ <clipPath id="c"><path d="M359,709V524A141,141 0 0 1 641,524V709Z"/></clipPath>
+ <path id="arcPath" d="M170,520A330,330 0 0 1 830,520"/>
+</defs>
+<circle id="disc" cx="500" cy="500" r="500" fill="#b3261e"/>
+<circle id="ring" cx="500" cy="500" r="461" fill="none" stroke="#f3eada" stroke-width="13.5" pathLength="1" stroke-dasharray="1" transform="rotate(-90 500 500)"/>
+
+<path id="arch" d="M268,709V496A232,232 0 0 1 732,496V709Z" fill="#f3eada" stroke="#b8893b" stroke-width="7"/>
+<path id="joints" pathLength="1" stroke-dasharray="1" fill="none" stroke="#b8893b" stroke-width="6" stroke-linecap="round"
+ d="M344,336H657 M417,287V336 M584,287V336 M336,336V401 M671,336V401 M290,401H710 M280,443H373 M626,443H725 M321,443V497 M693,443V497 M269,497H359 M643,497H735 M305,497V551 M702,497V551 M269,551H359 M643,551H735 M295,551V644 M710,551V644 M269,644H359 M643,644H735 M329,644V709 M677,644V709"/>
+<rect id="slab" x="236" y="705" width="530" height="36" rx="5" fill="#f3eada" stroke="#b8893b" stroke-width="7"/>
+
+<path id="open" d="M359,709V524A141,141 0 0 1 641,524V709Z" fill="#000" stroke="#b8893b" stroke-width="4"/>
+<rect id="glow" x="359" y="382" width="282" height="327" fill="url(#g)" clip-path="url(#c)"/>
+<g clip-path="url(#c)">
+ <circle class="spark" cx="470" cy="580" r="3.2" fill="#e0a94a" style="--x:-14px;animation-delay:5.2s"/>
+ <circle class="spark" cx="505" cy="575" r="2.6" fill="#f3eada" style="--x:18px;animation-delay:5.9s"/>
+ <circle class="spark" cx="488" cy="590" r="3" fill="#b8893b" style="--x:6px;animation-delay:6.5s"/>
+ <circle class="spark" cx="520" cy="600" r="2.4" fill="#e0a94a" style="--x:-10px;animation-delay:7.1s"/>
+ <circle class="spark" cx="458" cy="600" r="2.2" fill="#f3eada" style="--x:12px;animation-delay:7.7s"/>
+</g>
+<path id="flame" fill="#b8893b" d="M486,520C500,552 515,572 528,585C575,632 590,665 565,690C548,702 520,707 486,708C440,683 420,640 437,600C445,570 465,545 486,520Z"/>
+<path id="flame2" fill="#fff" d="M486,580C495,600 505,612 515,620C545,648 542,672 520,690C510,697 498,704 486,708C462,692 450,665 457,645C462,625 474,603 486,580Z"/>
+
+<g fill="#f3eada" font-family="'Cormorant Garamond',Georgia,serif">
+ <text font-size="64" letter-spacing="5" text-anchor="middle"><textPath id="tp" href="#arcPath" startOffset="50%"></textPath></text>
+ <text id="piz" x="500" y="800" font-size="46" letter-spacing="16" text-anchor="middle">PIZZERIA</text>
+ <text id="del" x="500" y="868" font-size="54" font-style="italic" text-anchor="middle" fill="#b8893b">del 1952</text>
+</g>
+</svg>
+<button id="replay" type="button">Replay</button>
+<script>
+(function(){
+ var NS='http://www.w3.org/2000/svg',tp=document.getElementById('tp'),svg=document.getElementById('logo');
+ 'ANTICA FORNACE'.split('').forEach(function(ch,i){
+  var s=document.createElementNS(NS,'tspan');
+  s.setAttribute('class','l');
+  s.textContent=ch===' '?'\u00A0':ch;
+  s.style.animationDelay=(4.3+i*.08)+'s';
+  tp.appendChild(s);
+ });
+ function replay(){svg.classList.remove('play');void svg.getBoundingClientRect();svg.classList.add('play')}
+ document.getElementById('replay').addEventListener('click',replay);
+ svg.addEventListener('click',replay);
+})();
+</script>
+</body>
+</html>

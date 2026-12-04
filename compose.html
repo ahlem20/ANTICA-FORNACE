@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Compose Your Pizza – Antica Fornace</title>
+  
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Josefin+Sans:wght@300;400;600&display=swap">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html" class="logo">
+      <svg class="nav-logo-icon" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <circle cx="22" cy="22" r="21" fill="#b3261e" stroke="#B8893B" stroke-width="2"/>
+        <path d="M11 31V21C11 15 16 10 22 10s11 5 11 11v10H11z" fill="#f3eada" stroke="#B8893B" stroke-width="1.5"/>
+        <path d="M15 31V22a7 7 0 0 1 14 0v9H15z" fill="#1b1815"/>
+        <path class="nav-flame" fill="#e0a94a" d="M22 21c1.5 2 3 3.5 3.5 5.5.8 3.5-1 4.5-3.5 4.5s-4.3-1-3.5-4.5c.5-2 2-3.5 3.5-5.5z"/>
+        <path class="nav-flame-inner" fill="#fff" d="M22 25c.8 1 1.5 1.8 1.8 2.8.4 1.8-.5 2.2-1.8 2.2s-2.2-.4-1.8-2.2c.3-1 1-1.8 1.8-2.8z"/>
+      </svg>
+      <span>ANTICA FORNACE</span>
+    </a>
+    <ul>
+      <li><a href="index.html#storia">Our Story</a></li>
+      <li><a href="index.html#menu">Menu</a></li>
+      <li><a href="compose.html" style="color:var(--oro)">Compose</a></li>
+      <li><a href="index.html#forno">The Oven</a></li>
+      <li><a href="index.html#prenota">Reserve</a></li>
+    </ul>
+    <a class="btn" href="index.html#prenota" style="padding:8px 18px">Reserve</a>
+  </nav>
+
+  <!-- Studio Header -->
+  <header class="studio-header">
+    <div class="in">
+      <div class="studio-breadcrumb">
+        <a href="index.html">&larr; Back to Main Website</a>
+      </div>
+      <div class="kick">Antica Fornace Studio</div>
+      <h1>Compose Your Pizza</h1>
+      <div class="star">— ✦ —</div>
+      <p class="studio-subtitle">
+        Pick your crust, sauces, artisanal cheeses, and fresh toppings. Watch your creation take shape in real time and fire it straight to our wood-fired oven.
+      </p>
+
+      <!-- Preset Quick Starters -->
+      <div class="preset-starter-bar">
+        <span class="preset-label">Start with a classic:</span>
+        <button class="preset-pill" data-preset="Margherita" type="button">Margherita</button>
+        <button class="preset-pill" data-preset="Marinara" type="button">Marinara</button>
+        <button class="preset-pill" data-preset="Diavola" type="button">Diavola</button>
+        <button class="preset-pill" data-preset="Napoletana" type="button">Napoletana</button>
+        <button class="preset-pill" data-preset="Four Cheese" type="button">Four Cheese</button>
+        <button class="preset-pill" data-preset="Mushroom and Truffle" type="button">Mushroom & Truffle</button>
+        <button class="preset-pill" data-preset="Prosciutto and Arugula" type="button">Prosciutto & Arugula</button>
+        <button class="preset-pill" data-preset="Burrata" type="button">Burrata</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compose Studio Section -->
+  <section id="compose" style="padding: 40px 0 80px;">
+    <div class="in">
+      <div class="cmp">
+        <div id="lib"></div>
+        <div class="stage">
+          <svg id="pz" viewBox="-150 -150 300 300" role="img" aria-label="Your pizza"></svg>
+          <div class="kick">Your pizza</div>
+          <div id="list"></div>
+          <div id="tot"></div>
+          <div class="stage-actions">
+            <button class="btn btn-clear" id="clr" type="button">Clear Pizza</button>
+            <button class="btn btn-order" id="order-btn" type="button">Order Now</button>
+          </div>
+          <div id="order-modal" class="modal-backdrop" aria-hidden="true">
+            <div class="modal-box">
+              <button class="modal-close" id="modal-close-btn" type="button" aria-label="Close">&times;</button>
+              <div class="modal-header">
+                <div class="kick">Antica Fornace</div>
+                <h3>Your Custom Pizza</h3>
+                <div class="star">— ✦ —</div>
+              </div>
+              <div class="modal-summary">
+                <div class="summary-toppings" id="modal-toppings-list"></div>
+                <div class="summary-total" id="modal-total-price"></div>
+              </div>
+              <div class="modal-form">
+                <div>
+                  <label for="order-name">Your Name</label>
+                  <input id="order-name" placeholder="Mario Rossi" required>
+                </div>
+                <div>
+                  <label for="order-phone">Phone / Address</label>
+                  <input id="order-phone" placeholder="Via Toledo 15 or +39 081..." required>
+                </div>
+                <div>
+                  <label for="order-notes">Special Requests</label>
+                  <input id="order-notes" placeholder="Extra crispy crust, cut in 8 slices...">
+                </div>
+                <button class="btn btn-order" id="confirm-order-btn" type="button" style="width:100%;margin-top:10px;">Confirm & Send Order</button>
+                <div id="order-success-msg" class="order-success">
+                  Grazie! Your order has been fired into our wood oven. Buon appetito!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="grid">
+      <div>
+        <h3>Where</h3>
+        <p>Via Roma 12<br>Naples, Italy</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>Tue–Sun · 12:00–15:00<br>18:30–23:30<br>Closed on Mondays</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>+00 000 000 000<br>ciao@anticafornace.com</p>
+      </div>
+    </div>
+    <div class="copy">
+      ANTICA FORNACE · PIZZERIA · SINCE 1952
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>
